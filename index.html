@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PV + BESS Feasibility (2025)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>PV + BESS Feasibility Calculator (2025)</h1>
+    <p class="lead">Upload 2025 hourly prices and set your plant/storage assumptions to estimate monthly PV and BESS economics.</p>
+
+    <section class="card">
+      <h2>Inputs</h2>
+      <form id="calc-form">
+        <div class="grid">
+          <label>PV plant size (MW)
+            <input type="number" id="pvMw" min="0" step="0.1" value="100" required />
+          </label>
+
+          <label>Annual average PV capacity factor (%)
+            <input type="number" id="capacityFactor" min="0" max="100" step="0.1" value="25" required />
+          </label>
+
+          <label>Battery power limit (MW)
+            <input type="number" id="bessPowerMw" min="0" step="0.1" value="50" required />
+          </label>
+
+          <label>Battery duration (hours)
+            <input type="number" id="bessHours" min="0" step="0.1" value="4" required />
+          </label>
+
+          <label>Round-trip efficiency (%)
+            <input type="number" id="rte" min="1" max="100" step="0.1" value="88" required />
+          </label>
+
+          <label>Share of BESS sale income paid to PV plant (%)
+            <input type="number" id="pvShare" min="0" max="100" step="0.1" value="35" required />
+          </label>
+        </div>
+
+        <label>Monthly PV income without BESS (12 values; comma/newline separated, currency)
+          <textarea id="monthlyIncome" rows="3" placeholder="e.g. 1200000, 1150000, ..."></textarea>
+        </label>
+
+        <label>2025 hourly market prices (8760 values; CSV or comma/newline separated)
+          <input type="file" id="priceFile" accept=".csv,.txt" required />
+        </label>
+
+        <label>Optional: 2025 hourly PV generation profile (8760 values in MWh). If empty, model estimates profile from size + capacity factor.
+          <input type="file" id="pvProfileFile" accept=".csv,.txt" />
+        </label>
+
+        <button type="submit">Run Feasibility</button>
+      </form>
+      <p id="status" class="status"></p>
+    </section>
+
+    <section class="card" id="results" hidden>
+      <h2>Monthly Results</h2>
+      <div class="table-wrap">
+        <table id="resultsTable">
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>PV Generation (MWh)</th>
+              <th>PV→BESS Charge (MWh)</th>
+              <th>BESS Sale Revenue</th>
+              <th>Payment to PV from BESS</th>
+              <th>PV Total Revenue</th>
+              <th>BESS Net Revenue</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
